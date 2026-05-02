@@ -178,7 +178,7 @@ function extractFactor(record: { recordid: string; fields?: Record<string, unkno
   return {
     id: record.recordid,
     name:
-      firstDefined(
+      (firstDefined(
         fields.nom_base_carbone,
         fields.nom,
         fields.libelle,
@@ -186,13 +186,13 @@ function extractFactor(record: { recordid: string; fields?: Record<string, unkno
         fields.nom_attribut_fr,
         fields.name,
         fields.titre
-      ) ?? "Facteur ADEME non nommé",
+      ) as string | null) ?? "Facteur ADEME non nommé",
     factor: factor ?? 0,
     unit:
-      firstDefined(fields.unite_fr, fields.unite, fields.unite_facteur, fields.unite_declaree, fields.unit) ??
+      (firstDefined(fields.unite_fr, fields.unite, fields.unite_facteur, fields.unite_declaree, fields.unit) as string | null) ??
       "unité non précisée",
     category:
-      firstDefined(fields.categorie, fields.type_ligne, fields.type_de_facteur) ?? "catégorie non précisée",
+      (firstDefined(fields.categorie, fields.type_ligne, fields.type_de_facteur) as string | null) ?? "catégorie non précisée",
     source: "ADEME Base Carbone",
     raw: fields
   };
